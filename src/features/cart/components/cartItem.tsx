@@ -1,3 +1,4 @@
+"use client";
 import { Product } from "@/features/products/types/products.types";
 import { faBoxOpen, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -7,9 +8,13 @@ import { CartItem as CartItemType } from "../types/cart.types";
 import { toast } from "react-toastify";
 import { removeProductFromCart } from "../server/cart.actions";
 import Swal from "sweetalert2";
+import { removeProduct } from "../store/cart.slice";
+
+import { useAppDispatch } from "@/store/store";
 
 export default function CartItem({ info }: { info: CartItemType }) {
-  const {  count, price, product } = info;
+  const { count, price, product, _id } = info;
+  const dispatch = useAppDispatch();
 
   const {
     title,
@@ -18,7 +23,7 @@ export default function CartItem({ info }: { info: CartItemType }) {
     brand,
     ratingsAverage,
     category,
-    createdAt,_id
+    createdAt,
   } = product;
 
   const handleRemove = async () => {
@@ -45,7 +50,8 @@ export default function CartItem({ info }: { info: CartItemType }) {
     });
 
     if (result.isConfirmed) {
-     const reponse = await removeProductFromCart(_id);
+      dispatch(removeProduct({ id: product._id }));
+      const reponse = await removeProductFromCart(_id);
       toast.success("deleted successfully");
     }
   };

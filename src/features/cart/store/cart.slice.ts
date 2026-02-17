@@ -23,16 +23,30 @@ const cartSlice = createSlice({
   name: "cart",
   initialState,
   reducers: {
-    // nnnneew
     setCartInfo: function (state, action: PayloadAction<CartResponse>) {
       state.cartId = action.payload.cartId;
       state.numOfCartItems = action.payload.numOfCartItems;
       state.products = action.payload.data.products;
       state.totalCartPrice = action.payload.data.totalCartPrice;
     },
+
+    removeProduct: function (state, action: PayloadAction<{ id: string }>) {
+      const productId = action.payload.id;
+      const removedProduct = state.products.find(
+        (item) => item.product._id == productId,
+      );
+
+      if (removedProduct) {
+        state.products = state.products.filter(
+          (product) => product.product._id != productId,
+        );
+        state.numOfCartItems = state.products.length;
+        state.totalCartPrice -= removedProduct.price * removedProduct.count;
+      }
+    },
   },
 });
 
 export const cartReducer = cartSlice.reducer;
-// nnnneew
-export const { setCartInfo } = cartSlice.actions;
+
+export const { setCartInfo ,removeProduct} = cartSlice.actions;

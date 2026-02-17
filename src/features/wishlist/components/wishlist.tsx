@@ -14,6 +14,7 @@ import { toast } from "react-toastify";
 import { setCartInfo } from "@/features/cart/store/cart.slice";
 import Swal from "sweetalert2";
 import { removeProductFromWishlist } from "../server/wishlist.actions";
+import { removeProduct } from "../store/wishlist.slice";
 
 export default function Wishlist({ info }: { info: WishlistProduct }) {
   const {
@@ -41,7 +42,6 @@ export default function Wishlist({ info }: { info: WishlistProduct }) {
     }
   };
 
-
   const handleRemove = async () => {
     const result = await Swal.fire({
       showConfirmButton: true,
@@ -66,7 +66,8 @@ export default function Wishlist({ info }: { info: WishlistProduct }) {
     });
 
     if (result.isConfirmed) {
-     const reponse = await removeProductFromWishlist(_id);
+      dispatch(removeProduct({ id }));
+      const reponse = await removeProductFromWishlist(_id);
       toast.success("deleted successfully");
     }
   };
@@ -110,7 +111,10 @@ export default function Wishlist({ info }: { info: WishlistProduct }) {
           Add to Cart
         </button>
 
-        <button onClick={handleRemove} className="p-2 border rounded-lg text-gray-500 hover:text-red-500 hover:border-red-300 transition">
+        <button
+          onClick={handleRemove}
+          className="p-2 border rounded-lg text-gray-500 hover:text-red-500 hover:border-red-300 transition"
+        >
           <FontAwesomeIcon icon={faTrash} />
         </button>
       </div>
