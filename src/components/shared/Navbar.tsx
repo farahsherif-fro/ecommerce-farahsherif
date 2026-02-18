@@ -35,12 +35,15 @@ import Link from "next/link";
 import { useState } from "react";
 import logoFC from "../../assests/images/freshcart-logo.svg";
 import { useSelector } from "react-redux";
-import { AppState } from "@/store/store";
+import { AppState, useAppSelector } from "@/store/store";
 import useLogout from "@/features/auth/hooks/useLogout";
 
 export default function Navbar() {
   const { logout } = useLogout();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const { numOfCartItems } = useAppSelector((state) => state.cart);
+  const { count } = useAppSelector((state) => state.wishlist);
 
   function toggleMenu() {
     setIsMenuOpen(!isMenuOpen);
@@ -184,7 +187,7 @@ export default function Navbar() {
                   </li>
                   <li>
                     <Link
-                      href="/"
+                      href="/subcategories"
                       className="block px-4 py-2 hover:bg-gray-100"
                     >
                       Electronics
@@ -192,7 +195,7 @@ export default function Navbar() {
                   </li>
                   <li>
                     <Link
-                      href="/"
+                      href="/subcategories"
                       className="block px-4 py-2 hover:bg-gray-100"
                     >
                       Women's Fashion
@@ -200,7 +203,7 @@ export default function Navbar() {
                   </li>
                   <li>
                     <Link
-                      href="/"
+                      href="/subcategories"
                       className="block px-4 py-2 hover:bg-gray-100"
                     >
                       Men's Fashion
@@ -208,7 +211,7 @@ export default function Navbar() {
                   </li>
                   <li>
                     <Link
-                      href="/"
+                      href="/subcategories"
                       className="block px-4 py-2 hover:bg-gray-100"
                     >
                       Beauty & Health
@@ -222,7 +225,7 @@ export default function Navbar() {
               </li>
             </ul>
 
-            <ul className="*:hidden *:lg:flex ps-1 ">
+            <ul className="*:hidden *:lg:flex ps-1 flex items-center justify-center">
               <li className="pe-4">
                 <Link
                   href={`/contact`}
@@ -241,27 +244,31 @@ export default function Navbar() {
                 </Link>
               </li>
               <li className="pe-2">
-                <Link
-                  href={`/wishlist`}
-                  className=" flex flex-col items-center justify-center "
-                >
+                <Link href={`/wishlist`}>
                   {" "}
-                  <FontAwesomeIcon
-                    className="text-md text-gray-500 hover:text-primary-400  transition-colors duration-150"
-                    icon={faHeart}
-                  />
+                  <div className="relative">
+                    <FontAwesomeIcon
+                      className="text-md text-gray-500 hover:text-primary-400  transition-colors duration-150"
+                      icon={faHeart}
+                    />
+                    <span className="text-xs absolute top-0 -right-1 -translate-y-1/2 size-3 bg-primary-600 text-white p-2 rounded-full flex items-center justify-center">
+                      {count}
+                    </span>
+                  </div>
                 </Link>
               </li>
               <li className="pe-2">
-                <Link
-                  href={`/cart`}
-                  className="flex flex-col items-center justify-center "
-                >
-                  {" "}
-                  <FontAwesomeIcon
-                    className="text-md text-gray-500 hover:text-primary-400  transition-colors duration-150"
-                    icon={faCartPlus}
-                  />
+                <Link href={`/cart`}>
+                  <div className="relative">
+                    {" "}
+                    <FontAwesomeIcon
+                      className="text-md text-gray-500 hover:text-primary-400  transition-colors duration-150"
+                      icon={faCartPlus}
+                    />
+                    <span className="text-xs absolute top-0 -right-1 -translate-y-1/2 size-3 bg-primary-600 text-white p-2 rounded-full flex items-center justify-center">
+                      {numOfCartItems}
+                    </span>
+                  </div>
                 </Link>
               </li>
 

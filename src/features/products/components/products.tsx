@@ -99,7 +99,7 @@ export default function Products({ info }: { info: Product }) {
 
         {/* Image */}
         <div className="relative w-full h-44 mb-3">
-          <Image src={imageCover} alt={slug} fill className="object-contain" />
+          <Image sizes="300" src={imageCover} alt={slug} fill className="object-contain" />
         </div>
 
         {/* Category */}

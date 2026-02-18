@@ -37,16 +37,22 @@ const cartSlice = createSlice({
       );
 
       if (removedProduct) {
+        state.numOfCartItems -= removedProduct.count;
+        state.totalCartPrice -= removedProduct.price * removedProduct.count;
         state.products = state.products.filter(
           (product) => product.product._id != productId,
         );
-        state.numOfCartItems = state.products.length;
-        state.totalCartPrice -= removedProduct.price * removedProduct.count;
       }
+    },
+    clearCart: function (state) {
+      state.cartId = null;
+      state.numOfCartItems = 0;
+      state.products = [];
+      state.totalCartPrice = 0;
     },
   },
 });
 
 export const cartReducer = cartSlice.reducer;
 
-export const { setCartInfo ,removeProduct} = cartSlice.actions;
+export const { setCartInfo, removeProduct,clearCart } = cartSlice.actions;

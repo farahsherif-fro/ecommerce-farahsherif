@@ -6,9 +6,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { CartItem as CartItemType } from "../types/cart.types";
 import { toast } from "react-toastify";
-import { removeProductFromCart } from "../server/cart.actions";
+import {
+  removeProductFromCart,
+  updateProductQuantity,
+} from "../server/cart.actions";
 import Swal from "sweetalert2";
-import { removeProduct } from "../store/cart.slice";
+import { removeProduct, setCartInfo } from "../store/cart.slice";
 
 import { useAppDispatch } from "@/store/store";
 
@@ -24,6 +27,7 @@ export default function CartItem({ info }: { info: CartItemType }) {
     ratingsAverage,
     category,
     createdAt,
+    quantity,
   } = product;
 
   const handleRemove = async () => {
@@ -54,6 +58,14 @@ export default function CartItem({ info }: { info: CartItemType }) {
       const reponse = await removeProductFromCart(_id);
       toast.success("deleted successfully");
     }
+  };
+
+  const handleUpdate = async (newCount: number) => {
+    if (newCount < 1) return;
+    try {
+      const response = await updateProductQuantity(product._id, newCount);
+      dispatch(setCartInfo(response));
+    } catch (error) {}
   };
 
   return (
@@ -90,11 +102,23 @@ export default function CartItem({ info }: { info: CartItemType }) {
 
             <div className="flex items-center justify-between mt-3">
               <div className="p-1 flex items-center bg-gray-50 border border-gray-100 rounded-lg overflow-hidden">
-                <button className="px-3 py-1 bg-gray-100 text-green-500 rounded-sm">
+                <button
+                  onClick={() => {
+                    handleUpdate(count - 1);
+                  }}
+                  disabled={count <= 1}
+                  className="px-3 py-1 bg-gray-100 text-green-500 rounded-sm"
+                >
                   -
                 </button>
                 <span className="px-4">{count}</span>
-                <button className="px-3 py-1 bg-green-500 text-white rounded-sm">
+                <button
+                  onClick={() => {
+                    handleUpdate(count + 1);
+                  }}
+                  disabled={count > quantity}
+                  className="px-3 py-1 bg-green-500 text-white rounded-sm"
+                >
                   +
                 </button>
               </div>
@@ -116,14 +140,7 @@ export default function CartItem({ info }: { info: CartItemType }) {
         </div>
       </div>
 
-      <div className="flex justify-between mt-4 text-sm">
-        <button className="text-green-600 hover:underline">
-          <Link href={"/shop"}> ← Continue Shopping</Link>
-        </button>
-        <button className="text-gray-400 hover:text-red-500">
-          Clear all items
-        </button>
-      </div>
+      
     </>
   );
 }

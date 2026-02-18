@@ -48,6 +48,7 @@ export default async function Categories() {
                   alt={category.name}
                   width={300}
                   height={300}
+                  sizes="300"
                   className="w-full h-full object-cover rounded-xl group-hover:transition-transform duration-300 group-hover:scale-115"
                 />
               </div>

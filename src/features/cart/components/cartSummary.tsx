@@ -60,9 +60,11 @@ export default function CartSummary({
           <FontAwesomeIcon icon={faTag} className="pe-1" /> Apply your promocode
         </button>
 
-        <button className="w-full shadow-md bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg my-2 font-semibold">
-          <FontAwesomeIcon icon={faLock} className="pe-1" /> Secure Checkout
-        </button>
+        <Link href={"/checkout"}>
+          <button className="w-full shadow-md bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg my-2 font-semibold">
+            <FontAwesomeIcon icon={faLock} className="pe-1" /> Secure Checkout
+          </button>
+        </Link>
 
         <div className="flex justify-between text-xs text-gray-500 mt-4">
           <p>

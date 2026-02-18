@@ -1,8 +1,6 @@
 "use client";
 import { useAppSelector } from "@/store/store";
-import {
-  faCartShopping
-} from "@fortawesome/free-solid-svg-icons";
+import { faCartShopping } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import CartItem from "../components/cartItem";
@@ -47,7 +45,10 @@ export default function CartScreen() {
             </div>
 
             <div>
-              <CartSummary totalCartPrice={totalCartPrice} numOfCartItems={numOfCartItems}/>
+              <CartSummary
+                totalCartPrice={totalCartPrice}
+                numOfCartItems={numOfCartItems}
+              />
             </div>
           </div>
         </div>

@@ -15,10 +15,21 @@ export default function ProfileHero() {
               className="text-primary-600 rounded-full"
             />
           </div>
-            <h2 className="uppercase font-bold ">check your account</h2>
+          <h2 className="uppercase font-bold ">check your account</h2>
         </div>
 
         <ul className="space-y-4 text-sm *:cursor-pointer">
+          <li className="hover:text-green-600 ">
+            <Link href={"/orders"}>
+              {" "}
+              <FontAwesomeIcon
+                icon={faUser}
+                className="text-primary-600 pe-1"
+              />{" "}
+              My Orders{" "}
+            </Link>
+          </li>
+
           <li className="hover:text-green-600 ">
             <Link href={"/addresses"}>
               {" "}

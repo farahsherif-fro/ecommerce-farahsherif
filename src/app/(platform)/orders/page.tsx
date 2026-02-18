@@ -1,9 +1,9 @@
-import React from 'react'
+import OrdersScreen from './../../../features/orders/screens/orders.screen';
 
 export default function ordersPage() {
   return (
-    <div>
-      
-    </div>
+    <>
+      <OrdersScreen />
+    </>
   )
 }
