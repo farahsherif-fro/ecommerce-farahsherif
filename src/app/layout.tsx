@@ -19,7 +19,6 @@ const exo = Exo({
   variable: "--font-exo",
 });
 
-
 let cartState: CartState = {
   cartId: null,
   numOfCartItems: 0,
@@ -34,9 +33,8 @@ let wishlistState: WishlistState = {
   products: [],
   error: null,
   isLoading: false,
+  cartId: null,
 };
-
-
 
 export default async function RootLayout({
   children,
@@ -61,9 +59,6 @@ export default async function RootLayout({
         isLoading: false,
       };
 
-      // ==========================
-      // Fetch Wishlist
-      // ==========================
       const wishlistResponse = await getLoggedUserWishlist();
 
       wishlistState = {
@@ -71,10 +66,9 @@ export default async function RootLayout({
         products: wishlistResponse.data,
         error: null,
         isLoading: false,
+        cartId: null,
       };
-    } catch (error) {
-      // If any request fails, default states remain
-    }
+    } catch (error) {}
   }
 
   return (
